@@ -37,7 +37,9 @@ known.
 
 Requires Home Assistant 2026.12 or newer. Tested with 2026.12.4.
 
-1. Copy `custom_components/bionaire_window_fan` into the `custom_components`
+1. In **Settings > Marketplace** (or HACS), add `https://github.com/n8detar/bionaire-window-fan-home-assistant`
+   as a custom repository of type Integration and download it. Or copy
+   `custom_components/bionaire_window_fan` into the `custom_components`
    folder of your Home Assistant configuration.
 2. Restart Home Assistant.
 3. Go to **Settings > Devices & services > Add integration** and choose
