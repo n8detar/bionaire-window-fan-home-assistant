@@ -23,7 +23,7 @@ jobs:
           set -eu
           git config --global --add safe.directory '*'
           git init -q head && cd head
-          git remote add origin "http://192.168.1.6:3080/$REPO.git"
+          git remote add origin "$GITHUB_SERVER_URL/$REPO.git"
           git -c http.extraHeader="$(printf '%s: %s %s' Authorization token "$TOKEN")" fetch -q --depth 1 origin "$SHA"
           git checkout -q FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$SHA"
