@@ -1,0 +1,34 @@
+{
+  "entity": {
+    "fan": {
+      "fan": {
+        "default": "mdi:fan"
+      }
+    },
+    "button": {
+      "temperature_up": {
+        "default": "mdi:thermometer-plus"
+      },
+      "temperature_down": {
+        "default": "mdi:thermometer-minus"
+      },
+      "mode": {
+        "default": "mdi:cog-refresh"
+      },
+      "air_flow": {
+        "default": "mdi:swap-horizontal"
+      }
+    }
+  },
+  "services": {
+    "learn_command": {
+      "service": "mdi:remote"
+    },
+    "send_command": {
+      "service": "mdi:send"
+    },
+    "set_assumed_state": {
+      "service": "mdi:sync"
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up the window fan",
+        "description": "Choose the Home Assistant entities that reach the fan.",
+        "data": {
+          "emitter_entity_id": "Infrared emitter",
+          "receiver_entity_id": "Infrared receiver",
+          "learn_button_entity_id": "Learn button"
+        },
+        "data_description": {
+          "emitter_entity_id": "Emitter aimed at the fan; learned commands are sent through it.",
+          "receiver_entity_id": "Receiver that hears the fan's remote while learning.",
+          "learn_button_entity_id": "Button that puts your infrared device into learn mode."
+        }
+      },
+      "reconfigure": {
+        "title": "Change infrared entities",
+        "description": "Learned commands are kept.",
+        "data": {
+          "emitter_entity_id": "Infrared emitter",
+          "receiver_entity_id": "Infrared receiver",
+          "learn_button_entity_id": "Learn button"
+        },
+        "data_description": {
+          "emitter_entity_id": "Emitter aimed at the fan; learned commands are sent through it.",
+          "receiver_entity_id": "Receiver that hears the fan's remote while learning.",
+          "learn_button_entity_id": "Button that puts your infrared device into learn mode."
+        }
+      }
+    },
+    "error": {
+      "entity_not_found": "This entity does not exist or is not the right kind.",
+      "entity_unavailable": "This entity is unavailable. Check the device and try again."
+    },
+    "abort": {
+      "already_configured": "A fan already uses this emitter.",
+      "reconfigure_successful": "Reconfiguration was successful."
+    }
+  },
+  "entity": {
+    "button": {
+      "temperature_up": {
+        "name": "Temperature up"
+      },
+      "temperature_down": {
+        "name": "Temperature down"
+      },
+      "mode": {
+        "name": "Mode"
+      },
+      "air_flow": {
+        "name": "Air flow"
+      }
+    }
+  },
+  "exceptions": {
+    "not_learned": {
+      "message": "The command {command} has not been learned yet."
+    },
+    "entity_unavailable": {
+      "message": "{entity_id} is unavailable."
+    },
+    "entity_removed": {
+      "message": "A configured entity no longer exists. Reconfigure the integration."
+    },
+    "infrared_not_ready": {
+      "message": "The infrared emitter or receiver is not ready yet."
+    },
+    "learning_in_progress": {
+      "message": "Another command is already being learned."
+    },
+    "learning_timeout": {
+      "message": "No infrared signal was received in time. Nothing was stored."
+    },
+    "invalid_capture": {
+      "message": "The received signal could not be used. Nothing was stored; try again."
+    },
+    "learning_cancelled": {
+      "message": "Learning was cancelled because the integration was unloaded."
+    }
+  },
+  "issues": {
+    "missing_entity": {
+      "title": "{name}: an infrared entity is missing",
+      "description": "An emitter, receiver or learn button used by {name} was removed. Open the integration, choose Reconfigure and pick a replacement."
+    }
+  },
+  "selector": {
+    "command": {
+      "options": {
+        "power_fan": "Power/fan",
+        "temperature_up": "Temperature up",
+        "temperature_down": "Temperature down",
+        "mode": "Mode",
+        "air_flow": "Air flow"
+      }
+    }
+  },
+  "services": {
+    "learn_command": {
+      "name": "Learn command",
+      "description": "Puts the infrared device into learn mode and stores the next signal from the fan's remote.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Fan",
+          "description": "The Bionaire Window Fan entry."
+        },
+        "command": {
+          "name": "Command",
+          "description": "Button on the fan's remote."
+        }
+      }
+    },
+    "send_command": {
+      "name": "Send command",
+      "description": "Sends a learned command. Sending power/fan this way does not change the assumed state.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Fan",
+          "description": "The Bionaire Window Fan entry."
+        },
+        "command": {
+          "name": "Command",
+          "description": "Button on the fan's remote."
+        }
+      }
+    },
+    "set_assumed_state": {
+      "name": "Set assumed state",
+      "description": "Corrects whether Home Assistant believes the fan is on, without sending infrared.",
+      "fields": {
+        "is_on": {
+          "name": "Is on",
+          "description": "Whether the fan is actually running."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+learn_command:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: bionaire_window_fan
+    command:
+      required: true
+      selector:
+        select:
+          translation_key: command
+          options:
+            - power_fan
+            - temperature_up
+            - temperature_down
+            - mode
+            - air_flow
+send_command:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: bionaire_window_fan
+    command:
+      required: true
+      selector:
+        select:
+          translation_key: command
+          options:
+            - power_fan
+            - temperature_up
+            - temperature_down
+            - mode
+            - air_flow
+set_assumed_state:
+  target:
+    entity:
+      integration: bionaire_window_fan
+      domain: fan
+  fields:
+    is_on:
+      required: true
+      selector:
+        boolean:

@@ -1,0 +1,167 @@
+rules:
+  # Bronze
+  action-setup:
+    status: done
+    comment: "Actions registered in async_setup."
+  appropriate-polling:
+    status: exempt
+    comment: "Nothing is polled; the fan gives no feedback."
+  brands:
+    status: done
+    comment: "Met only through the local brand/ folder (a simple placeholder icon, no logo). The rule's literal text, assets in home-assistant/brands, is not met."
+  common-modules:
+    status: done
+    comment: "Shared base entity in entity.py; there is no coordinator."
+  config-flow-test-coverage:
+    status: done
+    comment: "100% of config_flow.py."
+  config-flow:
+    status: done
+    comment: "UI setup with data_description for each field."
+  dependency-transparency:
+    status: exempt
+    comment: "No requirements in the manifest. infrared_protocols is imported but installed by the core infrared integration."
+  docs-actions:
+    status: done
+    comment: "README. Not on home-assistant.io, as this is a custom integration."
+  docs-conditions:
+    status: exempt
+    comment: "No conditions are provided."
+  docs-high-level-description:
+    status: done
+    comment: "README."
+  docs-installation-instructions:
+    status: done
+    comment: "README."
+  docs-removal-instructions:
+    status: done
+    comment: "README."
+  docs-triggers:
+    status: exempt
+    comment: "No triggers are provided."
+  entity-event-setup:
+    status: done
+    comment: "Subscriptions made in async_added_to_hass with async_on_remove."
+  entity-unique-id:
+    status: done
+    comment: "Config entry ID plus command."
+  has-entity-name:
+    status: done
+    comment: "Set on the base entity."
+  runtime-data:
+    status: done
+    comment: "Controller in entry.runtime_data."
+  test-before-configure:
+    status: done
+    comment: "Entities must exist, be of the right kind and be available. The fan itself cannot be tested: it gives no feedback."
+  test-before-setup:
+    status: done
+    comment: "ConfigEntryNotReady while entities are missing or not loaded."
+  unique-config-entry:
+    status: done
+    comment: "One entry per emitter registry ID."
+  # Silver
+  action-exceptions:
+    status: done
+    comment: "Translated HomeAssistantError or ServiceValidationError."
+  config-entry-unloading:
+    status: done
+    comment: "Unloads platforms and cancels a pending learn."
+  docs-configuration-parameters:
+    status: exempt
+    comment: "There is no options flow."
+  docs-installation-parameters:
+    status: done
+    comment: "README."
+  entity-unavailable:
+    status: done
+    comment: "Unavailable without a learned command or a reachable emitter."
+  integration-owner:
+    status: done
+    comment: "@n8detar."
+  log-when-unavailable:
+    status: done
+    comment: "One info log per entity for each change."
+  parallel-updates:
+    status: done
+    comment: "PARALLEL_UPDATES = 1 on both platforms."
+  reauthentication-flow:
+    status: exempt
+    comment: "No credentials."
+  test-coverage:
+    status: done
+    comment: "100% of every module."
+  # Gold
+  devices:
+    status: done
+    comment: "One device per entry."
+  diagnostics:
+    status: done
+    comment: "Entity IDs and learned command names only."
+  discovery-update-info:
+    status: exempt
+    comment: "The fan cannot be discovered."
+  discovery:
+    status: exempt
+    comment: "An infrared-only fan cannot be discovered."
+  docs-data-update:
+    status: done
+    comment: "README."
+  docs-examples:
+    status: done
+    comment: "README."
+  docs-known-limitations:
+    status: done
+    comment: "README."
+  docs-supported-devices:
+    status: done
+    comment: "README."
+  docs-supported-functions:
+    status: done
+    comment: "README."
+  docs-troubleshooting:
+    status: done
+    comment: "README."
+  docs-use-cases:
+    status: done
+    comment: "README."
+  dynamic-devices:
+    status: exempt
+    comment: "Single fixed device per config entry."
+  entity-category:
+    status: exempt
+    comment: "All entities are primary controls."
+  entity-device-class:
+    status: done
+    comment: "No fan or button device class fits these entities."
+  entity-disabled-by-default:
+    status: exempt
+    comment: "No noisy or rarely used entities."
+  entity-translations:
+    status: done
+    comment: "Button names translated; the fan is the main entity."
+  exception-translations:
+    status: done
+    comment: "All raised errors have translation keys."
+  icon-translations:
+    status: done
+    comment: "icons.json."
+  reconfiguration-flow:
+    status: done
+    comment: "Entities can be changed; learned commands are kept."
+  repair-issues:
+    status: done
+    comment: "Issue raised when a configured entity is removed."
+  stale-devices:
+    status: exempt
+    comment: "Single fixed device per config entry."
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: "No external requirements, and infrared_protocols does no I/O."
+  inject-websession:
+    status: exempt
+    comment: "No HTTP requests."
+  strict-typing:
+    status: done
+    comment: "mypy --strict passes. Core's .strict-typing list does not apply to custom integrations."
